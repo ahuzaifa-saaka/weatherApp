@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Now</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #0a0e1f;
+        --card-bg: #131829;
+        --card-border: rgba(255, 255, 255, 0.06);
+        --hero-from: #2a3bbd;
+        --hero-to: #4a5fe0;
+        --text: #e8ecff;
+        --muted: #8891b8;
+        --accent: #f5a623;
+        --radius: 18px;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Sora", sans-serif;
+        min-height: 100vh;
+        padding: 0 0 60px;
+      }
+
+      /* ── NAV ── */
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 22px 32px;
+      }
+      .logo-icon {
+        width: 32px;
+        height: 32px;
+        background: var(--accent);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 16px;
+        box-shadow: 0 0 18px rgba(245, 166, 35, 0.5);
+      }
+      nav span {
+        font-weight: 600;
+        font-size: 1rem;
+        letter-spacing: 0.02em;
+      }
+
+      /* ── HERO TEXT ── */
+      .hero-title {
+        text-align: center;
+        font-size: clamp(1.6rem, 5vw, 2.4rem);
+        font-weight: 700;
+        margin: 32px auto 28px;
+        letter-spacing: -0.02em;
+        max-width: 640px;
+        padding: 0 16px;
+      }
+
+      /* ── SEARCH ── */
+      .search-wrap {
+        display: flex;
+        gap: 10px;
+        max-width: 520px;
+        margin: 0 auto 32px;
+        padding: 0 16px;
+      }
+      .search-box {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #1a2040;
+        border: 1px solid var(--card-border);
+        border-radius: 50px;
+        padding: 0 20px;
+        height: 50px;
+        transition: border-color 0.2s;
+      }
+      .search-box:focus-within {
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+      .search-box svg {
+        color: var(--muted);
+        flex-shrink: 0;
+      }
+      .search-box input {
+        background: none;
+        border: none;
+        outline: none;
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.95rem;
+        width: 100%;
+      }
+      .search-box input::placeholder {
+        color: var(--muted);
+      }
+      .search-btn {
+        height: 50px;
+        padding: 0 24px;
+        border-radius: 50px;
+        border: none;
+        background: var(--accent);
+        color: #1a0a00;
+        font-family: inherit;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+        white-space: nowrap;
+        box-shadow: 0 4px 18px rgba(245, 166, 35, 0.35);
+      }
+      .search-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 24px rgba(245, 166, 35, 0.5);
+      }
+      .search-btn:active {
+        transform: translateY(0);
+      }
+
+      /* ── MAIN CARD ── */
+      .main-card {
+        max-width: 580px;
+        margin: 0 auto 20px;
+        padding: 0 16px;
+      }
+      .main-card-inner {
+        background: linear-gradient(
+          135deg,
+          var(--hero-from) 0%,
+          var(--hero-to) 100%
+        );
+        border-radius: var(--radius);
+        padding: 32px 36px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+        min-height: 160px;
+      }
+      /* decorative dots */
+      .main-card-inner::before,
+      .main-card-inner::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.18;
+        background: #fff;
+      }
+      .main-card-inner::before {
+        width: 180px;
+        height: 180px;
+        top: -60px;
+        right: -40px;
+      }
+      .main-card-inner::after {
+        width: 80px;
+        height: 80px;
+        bottom: -20px;
+        left: 60px;
+      }
+
+      .card-left h2 {
+        font-size: 1.35rem;
+        font-weight: 700;
+      }
+      .card-left p {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-top: 4px;
+      }
+
+      .card-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      /* The Berlin image slot */
+      .weather-img {
+        width: 72px;
+        height: 72px;
+        object-fit: contain;
+        filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+      }
+      .weather-emoji {
+        font-size: 4rem;
+        line-height: 1;
+        filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+      }
+      .temp {
+        font-size: 3.8rem;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+
+      /* ── STAT CARDS ── */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        max-width: 580px;
+        margin: 0 auto 32px;
+        padding: 0 16px;
+      }
+      @media (max-width: 500px) {
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .stat {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 14px;
+        padding: 16px 18px;
+      }
+      .stat label {
+        display: block;
+        font-size: 0.72rem;
+        color: var(--muted);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .stat .val {
+        font-size: 1.3rem;
+        font-weight: 600;
+      }
+
+      /* ── FORECAST ── */
+      .forecast-section {
+        max-width: 580px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      .forecast-section h3 {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 14px;
+      }
+      .forecast-list {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .forecast-list::-webkit-scrollbar {
+        display: none;
+      }
+      .forecast-item {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 14px;
+        min-width: 72px;
+        padding: 14px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .forecast-item .day {
+        font-size: 0.75rem;
+        color: var(--muted);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .forecast-item .icon {
+        font-size: 1.6rem;
+        line-height: 1;
+      }
+      .forecast-item .hi {
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+      .forecast-item .lo {
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo-icon">☀️</div>
+      <span>Weather Now</span>
+    </nav>
+
+    <h1 class="hero-title">How's the sky looking today?</h1>
+
+    <div class="search-wrap">
+      <div class="search-box">
+        <svg
+          width="16"
+          height="16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          type="text"
+          placeholder="Search for a place..."
+          id="searchInput"
+        />
+      </div>
+      <button class="search-btn" onclick="handleSearch()">Search</button>
+    </div>
+
+    <div class="main-card">
+      <div class="main-card-inner">
+        <div class="card-left">
+          <h2>Berlin, Germany</h2>
+          <p>Tuesday, Aug 5, 2025</p>
+        </div>
+        <div class="card-right">
+          <!--
+        SWAP THIS IMG TAG with your actual image:
+        <img src="YOUR_IMAGE_HERE.png" alt="Sunny" class="weather-img" />
+      -->
+          <span class="weather-emoji">🌤️</span>
+          <div class="temp">20°</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <label>Temperature</label>
+        <div class="val">18°</div>
+      </div>
+      <div class="stat">
+        <label>Humidity</label>
+        <div class="val">46%</div>
+      </div>
+      <div class="stat">
+        <label>Wind</label>
+        <div class="val">14 km/h</div>
+      </div>
+      <div class="stat">
+        <label>Precipitation</label>
+        <div class="val">0 mm</div>
+      </div>
+    </div>
+
+    <div class="forecast-section">
+      <h3>Daily Forecast</h3>
+      <div class="forecast-list">
+        <div class="forecast-item">
+          <span class="day">Tue</span>
+          <span class="icon">🌧️</span>
+          <span class="hi">20°</span>
+          <span class="lo">14°</span>
+        </div>
+        <div class="forecast-item">
+          <span class="day">Wed</span>
+          <span class="icon">🌦️</span>
+          <span class="hi">21°</span>
+          <span class="lo">15°</span>
+        </div>
+        <div class="forecast-item">
+          <span class="day">Thu</span>
+          <span class="icon">🌤️</span>
+          <span class="hi">24°</span>
+          <span class="lo">14°</span>
+        </div>
+        <div class="forecast-item">
+          <span class="day">Fri</span>
+          <span class="icon">⛅</span>
+          <span class="hi">25°</span>
+          <span class="lo">13°</span>
+        </div>
+        <div class="forecast-item">
+          <span class="day">Sat</span>
+          <span class="icon">⛈️</span>
+          <span class="hi">21°</span>
+          <span class="lo">15°</span>
+        </div>
+        <div class="forecast-item">
+          <span class="day">Sun</span>
+          <span class="icon">🌧️</span>
+          <span class="hi">25°</span>
+          <span class="lo">16°</span>
+        </div>
+        <div class="forecast-item">
+          <span class="day">Mon</span>
+          <span class="icon">🌫️</span>
+          <span class="hi">24°</span>
+          <span class="lo">15°</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function handleSearch() {
+        const val = document.getElementById("searchInput").value.trim();
+        if (val) alert("Searching for: " + val);
+      }
+      document
+        .getElementById("searchInput")
+        .addEventListener("keydown", (e) => {
+          if (e.key === "Enter") handleSearch();
+        });
+    </script>
+  </body>
+</html>

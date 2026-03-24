@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="header-logo">
+        <img src="images/logo.svg" alt="logo" />
+      </div>
+    </header>
+
+    <div class="search-container">
+      <h1>Hows the sky looking today?</h1>
+
+      <div class="search-wrap">
+        <div class="search-box">
+          <img src="images/icon-search.svg" alt="search-svg" />
+          <input
+            type="text"
+            class="search-input"
+            id="search-input"
+            placeholder="Search for a city Eg Tamale"
+            autocomplete="off"
+          />
+        </div>
+        <button class="search-btn" id="search-btn" type="submit">Search</button>
+      </div>
+    </div>
+
+    <div class="error">
+      <p>Invalid city name</p>
+    </div>
+
+    <div class="no-item">
+      <span>🌍</span>
+      <p>Search a city to see live weather</p>
+    </div>
+
+    <!-- <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Fetching weather...</p>
+    </div> -->
+
+    <div class="display">
+      <div class="main-container">
+        <div class="inner-image">
+          <img src="images/bg-today-large.svg" alt="weather-info" id="inner-img" />
+          <div class="image-left">
+            <h2 class="city">Tamale</h2>
+            <p class="data">Wednesday, Mar 18, 2025</p>
+          </div>
+
+          <div class="image-right">
+            <img src="images/icon-sunny.webp" alt="sunny-icon" id="sunny" />
+            <h2 class="temp" id="degree-num">20°c</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <label>Temperature</label>
+          <div class="val temp">18°</div>
+        </div>
+        <div class="stat">
+          <label>Humidity</label>
+          <div class="val humidity">46%</div>
+        </div>
+        <div class="stat">
+          <label>Wind speed</label>
+          <div class="val wind">14 km/h</div>
+        </div>
+        <div class="stat">
+          <label>pressure</label>
+          <div class="val pressure">0 mm</div>
+        </div>
+      </div>
+
+      <div class="forecast-section">
+        <h3>Daily Forecast</h3>
+        <div class="forecast-list">
+          <div class="forecast-item">
+            <span class="day">Tue</span>
+            <span class="icon"><img src="images/icon-rain.webp" alt="rain" class="icon-img" /></span>
+            <span class="forecast"></span>
+          </div>
+          <div class="forecast-item">
+            <span class="day">Wed</span>
+            <span class="icon"><img src="images/icon-partly-cloudy.webp" alt="partly-cloudy" class="icon-img" /></span>
+            <span class="forecast"></span>
+          </div>
+          <div class="forecast-item">
+            <span class="day">Thu</span>
+            <span class="icon"><img src="images/icon-sunny.webp" alt="sunny" class="icon-img" /></span>
+            <span class="forecast"></span>
+          </div>
+          <div class="forecast-item">
+            <span class="day">Fri</span>
+            <span class="icon"><img src="images/icon-storm.webp" alt="storm" class="icon-img" /></span>
+            <span class="forecast"></span>
+          </div>
+          <div class="forecast-item">
+            <span class="day">Sat</span>
+            <span class="icon"><img src="images/icon-drizzle.webp" alt="drizzle" class="icon-img" /></span>
+            <span class="forecast"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
